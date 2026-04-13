@@ -1,0 +1,13 @@
+{
+  "name": "alfabeto-matriz-quiz",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc main.ts --target esnext --module esnext --esModuleInterop --skipLibCheck",
+    "start": "npx serve ."
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "serve": "^14.0.0"
+  }
+}

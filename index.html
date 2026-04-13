@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Mágico do Alfabeto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="quiz-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <h1>Quiz Mágico do Alfabeto</h1>
+            <p>Pense em uma palavra de 3 ou 4 letras e eu vou adivinhar!</p>
+            <div class="input-group">
+                <label>Sua palavra tem quantas letras?</label>
+                <div class="options">
+                    <button onclick="startGame(3)">3 Letras</button>
+                    <button onclick="startGame(4)">4 Letras</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="progress-bar">
+                <div id="progress" class="progress"></div>
+            </div>
+            <h2 id="round-title">Rodada 1 de 4</h2>
+            <p id="instruction">Em qual coluna está a <span id="current-letter-index">1ª</span> letra da sua palavra?</p>
+            
+            <div id="matrix-container" class="matrix">
+                <!-- Matrix will be generated here -->
+            </div>
+
+            <div class="controls">
+                <button onclick="selectColumn(1)">Coluna 1</button>
+                <button onclick="selectColumn(2)">Coluna 2</button>
+                <button onclick="selectColumn(3)">Coluna 3</button>
+                <button onclick="selectColumn(4)">Coluna 4</button>
+                <button onclick="selectColumn(5)">Coluna 5</button>
+            </div>
+        </div>
+
+        <!-- Tela de Resultado -->
+        <div id="result-screen" class="screen hidden result-card">
+            <h1 class="result-title">Adivinho a palavra da sua mente</h1>
+            <h2 class="result-subtitle">Mente Lida com Sucesso!</h2>
+            <p class="result-info">O nome foi extraído da diagonal da matriz final:</p>
+            
+            <div id="result-matrix-container" class="matrix diagonal-matrix">
+                <!-- Matriz diagonal será gerada aqui -->
+            </div>
+            
+            <div id="final-word-label" class="final-word-display">PALAVRA: <span id="final-word"></span></div>
+            
+            <button class="restart-btn" onclick="restartGame()">Jogar Novamente</button>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
